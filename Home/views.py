@@ -1,9 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render # type: ignore
 from .models import Prodact
-from .forms import CustomerRegistrationForm
-from django.views import View
+from .forms import CustomerRegistrationForm,loginform
+from django.views import View # type: ignore
+from django.contrib import messages # type: ignore
 
-# Function-based view for home
 def home(request):
     prodact_item_object_erkek = Prodact.objects.filter(prodact_categories=1)
     prodact_item_object_kadın = Prodact.objects.filter(prodact_categories=2)
@@ -14,21 +14,28 @@ def home(request):
         'cocuk': prodact_item_object_cocuk,
     })
 
-# Function-based view for popiler_detay
 def popiler_detay(request, slug):
-    isim = Prodact.objects.filter(prodact_name=slug)
+    isim = Prodact.objects.get(slug=slug)  # Ensure 'slug' is unique
     return render(request, 'Home/single-product.html', {'value': isim})
 
-# Class-based view for customer registration
-class costemerRegisterView(View):
+class CustomerRegisterView(View):
     def get(self, request):
         form = CustomerRegistrationForm()
-        return render(request, 'Home/girişForm.html', locals())
-    def post(self,request):
-        form=CustomerRegistrationForm(request.POST)
+        return render(request, 'Home/girişForm.html', {'form': form})
+
+    def post(self, request):
+        form = CustomerRegistrationForm(request.POST)
         if form.is_valid():
             form.save()
+            messages.success(request,'Başarılı bir şekilde giriş yapıldı...')
         else:
-            print('Hata verdi')
+            messages.error(request,'Hata Meydana geldi lütfen tekrar deneyin')
+        return render(request, 'Home/girişForm.html', {'form': form})
+
+class ProfileView(View):
+    def get(self,request):
+        form=loginform()
+        return render(request,'Home/profile.html',locals())
         
-        return render(request, 'Home/girişForm.html', locals())
+    def post(self,request):
+        return render(request,'Home/profile.html',locals())

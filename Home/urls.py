@@ -1,9 +1,15 @@
 from django.urls import path
 from . import views
+from .forms import loginform
+from django.contrib.auth import views as auth_view
+from django.contrib.auth.forms import AuthenticationForm
+
 
 urlpatterns = [
-    path('home/', views.home),  # No .as_view() for function-based view
-    path('', views.home),  # No .as_view() for function-based view
-    path('home/popiler/<str:slug>', views.popiler_detay, name='erkek_popiler'),  # No .as_view() for FBV
-    path('register/', views.costemerRegisterView.as_view(),name='login')  # Keep as_view() for class-based view
+    path('home/', views.home),
+    path('', views.home),
+    path('home/popiler/<str:slug>/', views.popiler_detay, name='erkek_popiler'),
+    path('register/', views.CustomerRegisterView.as_view(), name='register'),
+    path('accounts/login/', auth_view.LoginView.as_view(template_name='Home/login.html',authentication_form=loginform), name='login'),
+    path('profile/',views.ProfileView.as_view(),name='Profile')
 ]
