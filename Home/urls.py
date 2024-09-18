@@ -1,8 +1,9 @@
-from django.contrib import admin
-from django.urls import path,include
-from .views import home,popiler_detay
+from django.urls import path
+from . import views
+
 urlpatterns = [
-    path('home',home),
-    path('',home),
-    path('home/popiler/<str:slug>',popiler_detay,name='erkek_popiler')
+    path('home/', views.home),  # No .as_view() for function-based view
+    path('', views.home),  # No .as_view() for function-based view
+    path('home/popiler/<str:slug>', views.popiler_detay, name='erkek_popiler'),  # No .as_view() for FBV
+    path('register/', views.costemerRegisterView.as_view(),name='login')  # Keep as_view() for class-based view
 ]
