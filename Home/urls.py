@@ -1,7 +1,7 @@
-from django.urls import path
+from django.urls import path # type: ignore
 from . import views
-from .forms import loginform
-from django.contrib.auth import views as auth_view
+from .forms import loginform, PasswordResetForm, PasswordChangeForm
+from django.contrib.auth import views as auth_view # type: ignore
 
 urlpatterns = [
     path('home/', views.home, name='home'),
@@ -10,6 +10,9 @@ urlpatterns = [
     path('register/', views.CustomerRegisterView.as_view(), name='register'),
     path('accounts/login/', auth_view.LoginView.as_view(template_name='Home/login.html', authentication_form=loginform), name='login'),
     path('profile/', views.ProfileView.as_view(), name='Profile'),
-    path('addres/', views.AddressView.as_view(), name='adres'),  # as_view() kullanılmalı
-    path('addres/update/<int:pk>/', views.UpdateAddressView.as_view(), name='adres_update')  # as_view() kullanılmalı
+    path('addres/', views.AddressView.as_view(), name='adres'),
+    path('addres/update/<int:pk>/', views.UpdateAddressView.as_view(), name='adres_update'),
+    path('password-reset/', auth_view.PasswordResetView.as_view(template_name='Home/pasword-reset.html', form_class=PasswordResetForm), name='password_reset'),
+    path('passwordchange/', auth_view.PasswordChangeView.as_view(template_name='Home/changespassword.html', form_class=PasswordChangeForm, success_url='/passwordchangedone/'), name='passwordchange'),
+    path('passwordchangedone/', auth_view.PasswordChangeDoneView.as_view(template_name='Home/passwordchangedone.html'), name='passwordchangedone'),
 ]
