@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
-
+from .models import Customer
 class loginform(AuthenticationForm):
     username = forms.CharField(widget=forms.TextInput(attrs={'autofocus': 'True', 'class': 'form-control'}))
     password = forms.CharField(widget=forms.PasswordInput(attrs={'autocomplete': 'current-password', 'class': 'form-control'}))
@@ -15,3 +15,17 @@ class CustomerRegistrationForm(UserCreationForm):
     class Meta:
         model = User
         fields = ['username', 'email', 'password1', 'password2']
+
+class CustomerProfileForm(forms.ModelForm):
+    class Meta:
+        model=Customer
+        fields=['name','locality','city','mobile','zipcode','state']
+        widgets={
+        'name':forms.TextInput(attrs={'class':'form-control'}),
+        'locality':forms.TextInput(attrs={'class':'form-control'}),
+        'city':forms.TextInput(attrs={'class':'form-control'}),
+        'mobile':forms.NumberInput(attrs={'class':'form-control'}),
+        'zipcode':forms.NumberInput(attrs={'class':'form-control'}),
+        'state':forms.Select(attrs={'class':'form-control'}),
+
+        }

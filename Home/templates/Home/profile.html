@@ -1,8 +1,22 @@
 {% extends "home/layout.html" %}
 
 {% block content %}
-<div class="kutu" style='background-color: red; height: 500px; width: 500px; margin-top: 50px;'>
-    <h1 style="padding-top: 100px;">{{request.user}}</h1>
-
+<div class="kutu" style="width: 300px; margin-top: 150px;">
+    <ul class="list-group">
+        <li class="list-group-item active" aria-current="true">Hoş Geldin {{request.user}}</li>
+        <li class="list-group-item"> <a href="{% url "adres" %}">Adres Bilgileri güncelle</a></li>
+        <li class="list-group-item">iletişim Bilgileri Güncelle</li>
+        <li class="list-group-item">Şifre Güncelle</li>
+        <li class="list-group-item">Hesabı Sil</li>
+    </ul>
 </div>
+<form action="{% url "Profile" %}" method='POST'>
+    {% csrf_token %}
+    {% for fm in form %}
+        {{ fm.name }}
+        {{fm}}
+    {% endfor %}
+    <button type="submit">Kaydet</button>
+</form>
+
 {% endblock content %}

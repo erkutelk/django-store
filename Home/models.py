@@ -1,6 +1,7 @@
 from django.db import models # type: ignore
 from ckeditor.fields import RichTextField # type: ignore
 from django.utils.text import slugify # type: ignore
+from django.contrib.auth.models import User # type: ignore
 
 class Prodact_categories(models.Model):  
     categori_name = models.CharField(max_length=12)
@@ -19,3 +20,18 @@ class Prodact(models.Model):
     date = models.DateField(auto_now=True)
     slug = models.SlugField(unique=True, blank=True, null=False, db_index=True)
     prodact_categories = models.ForeignKey(Prodact_categories, on_delete=models.CASCADE)
+    def __str__(self) -> str:
+        return super().__str__()
+STATE_CHOICES=(('İstanbul','İstanbul'),
+               ('İzmir','izmir'),
+               ('Çorum','Çorum'))
+
+
+class Customer(models.Model):
+    user=models.ForeignKey(User,on_delete=models.CASCADE)
+    name=models.CharField(max_length=200)
+    locality=models.CharField(max_length=200)
+    city=models.CharField(max_length=50)
+    mobile=models.IntegerField()
+    zipcode=models.IntegerField()
+    state=models.CharField(choices=STATE_CHOICES,max_length=100)

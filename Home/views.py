@@ -1,6 +1,6 @@
 from django.shortcuts import render # type: ignore
-from .models import Prodact
-from .forms import CustomerRegistrationForm,loginform
+from .models import Prodact,Customer
+from .forms import CustomerRegistrationForm,loginform,CustomerProfileForm
 from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
 
@@ -32,10 +32,24 @@ class CustomerRegisterView(View):
             messages.error(request,'Hata Meydana geldi lütfen tekrar deneyin')
         return render(request, 'Home/girişForm.html', {'form': form})
 
+
 class ProfileView(View):
-    def get(self,request):
-        form=loginform()
-        return render(request,'Home/profile.html',locals())
+    def get(self, request):
+        form = CustomerProfileForm()
+        return render(request, 'Home/profile.html', {'form': form})
         
-    def post(self,request):
-        return render(request,'Home/profile.html',locals())
+    def post(self, request):
+        form = CustomerProfileForm(request.POST)
+        if form.is_valid():
+            profile = form.save(commit=False)
+            profile.user = request.user
+            profile.save()
+            messages.success(request, 'Profil güncellendi.')
+        else:
+            messages.error(request, 'Bir hata meydana geldi. Lütfen tekrar deneyin.')
+        
+        return render(request, 'Home/profile.html', {'form': form})
+
+def AddressView(request):
+    add=Customer.objects.filter(user=request.user)
+    return render(request,'Home/addres.html',{'naber':add})
