@@ -1,22 +1,33 @@
 {% extends "home/layout.html" %}
 
 {% block content %}
-<div class="kutu" style="width: 300px; margin-top: 150px;">
-    <ul class="list-group">
-        <li class="list-group-item active" aria-current="true">Hoş Geldin {{request.user}}</li>
-        <li class="list-group-item"> <a href="{% url "adres" %}">Adres Bilgileri güncelle</a></li>
-        <li class="list-group-item">iletişim Bilgileri Güncelle</li>
-        <li class="list-group-item">Şifre Güncelle</li>
-        <li class="list-group-item">Hesabı Sil</li>
-    </ul>
+<div class="container" style="margin-top: 150px;">
+    <div class="row">
+        <!-- Categories on the left -->
+        <div class="col-md-4">
+            <ul class="list-group">
+                <li class="list-group-item active" aria-current="true">Hoş Geldin {{request.user}}</li>
+                <li class="list-group-item">
+                    <a href="{% url "adres" %}">Adres Bilgileri güncelle</a>
+                </li>
+                <li class="list-group-item">İletişim Bilgileri Güncelle</li>
+                <li class="list-group-item">Şifre Güncelle</li>
+                <li class="list-group-item">Hesabı Sil</li>
+            </ul>
+        </div>
+        <!-- Form inputs on the right -->
+        <div class="col-md-8">
+            <form action="{% url "Profile" %}" method='POST'>
+                {% csrf_token %}
+                {% for fm in form %}
+                    <div class="mb-3">
+                        <label>{{ fm.label_tag }}</label>
+                        {{ fm }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </form>
+        </div>
+    </div>
 </div>
-<form action="{% url "Profile" %}" method='POST'>
-    {% csrf_token %}
-    {% for fm in form %}
-        {{ fm.name }}
-        {{fm}}
-    {% endfor %}
-    <button type="submit">Kaydet</button>
-</form>
-
 {% endblock content %}
