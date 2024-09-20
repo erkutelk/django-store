@@ -16,3 +16,4 @@ urlpatterns = [
     path('passwordchange/', auth_view.PasswordChangeView.as_view(template_name='Home/changespassword.html', form_class=PasswordChangeForm, success_url='/passwordchangedone/'), name='passwordchange'),
     path('passwordchangedone/', auth_view.PasswordChangeDoneView.as_view(template_name='Home/passwordchangedone.html'), name='passwordchangedone'),
 ]
+
