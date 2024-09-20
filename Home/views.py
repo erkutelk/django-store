@@ -21,10 +21,12 @@ def popiler_detay(request, slug):
     return render(request, 'Home/single-product.html', {'value': isim})
 
 class CustomerRegisterView(View):
+    #Kullanıcının siteye girdiği zaman formu görmesini sağlayan fonksiyon.
     def get(self, request):
         form = CustomerRegistrationForm()
-        return render(request, 'Home/girişForm.html', {'form': form})
-
+        return render(request, 'Home/register.html', {'form': form})
+    
+    #Sitede kullanıcının formu veritabanına göndermesini sağlayan fonksiyon bu şekilde
     def post(self, request):
         form = CustomerRegistrationForm(request.POST)
         if form.is_valid():
@@ -32,7 +34,9 @@ class CustomerRegisterView(View):
             messages.success(request, 'Başarılı bir şekilde kayıt yapıldı...')
         else:
             messages.error(request, 'Hata meydana geldi, lütfen tekrar deneyin.')
-        return render(request, 'Home/girişForm.html', {'form': form})
+        return render(request, 'Home/register.html', {'form': form})
+    
+
 #Giriş yapmadan gözükmesini istemedeiğim için bu fonksiyon gerekli.
 @method_decorator(login_required, name='dispatch')
 class ProfileView(View):
