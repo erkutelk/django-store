@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .forms import loginform, PasswordResetForm, PasswordChangeForm
+from .forms import loginform, PasswordResetForm, PasswordChangeForm,MyPasswordResetForm
 from django.contrib.auth import views as auth_view
 
 urlpatterns = [
@@ -13,11 +13,12 @@ urlpatterns = [
     path('addres/', views.AddressView.as_view(), name='adres'),
     path('addres/update/<int:pk>/', views.UpdateAddressView.as_view(), name='adres_update'),
 
-    path('password-reset/', auth_view.PasswordResetView.as_view(template_name='Home/pasword-reset.html', form_class=PasswordResetForm), name='password_reset'),
+    path('password-reset/', auth_view.PasswordResetView.as_view(template_name='Home/pasword_reset.html', form_class=PasswordResetForm), name='password_reset'),
 
     path('passwordchange/', auth_view.PasswordChangeView.as_view(template_name='Home/changespassword.html', form_class=PasswordChangeForm, success_url='/passwordchangedone/'), name='passwordchange'),
 
     path('passwordchangedone/', auth_view.PasswordChangeDoneView.as_view(template_name='Home/passwordchangedone.html'), name='passwordchangedone'),
 
     path('logout/', auth_view.LogoutView.as_view(next_page='login'), name='logout'),
+    # path('password-reset/',auth_view.PasswordResetView.as_view(template_name='Home/pasword_reset.html',form_class=MyPasswordResetForm))
 ]

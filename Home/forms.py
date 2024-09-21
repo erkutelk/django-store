@@ -44,5 +44,5 @@ class CustomerProfileForm(forms.ModelForm):
             widget=forms.PasswordInput(attrs={'autofous': 'True', 'autocomplete': 'new-password', 'class': 'form-control'})
         )
 
-    class MyPasswordResetForm(PasswordChangeForm):
-        pass
+class MyPasswordResetForm(PasswordResetForm):
+    email=forms.EmailField(widget=forms.EmailInput(attrs={'class':'form-control'}))
