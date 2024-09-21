@@ -1,5 +1,5 @@
 from django import forms  # type: ignore
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm, PasswordResetForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm,PasswordResetForm
 from django.contrib.auth.models import User  # type: ignore
 from .models import Customer
 
@@ -46,3 +46,19 @@ class CustomerProfileForm(forms.ModelForm):
 
 class MyPasswordResetForm(PasswordResetForm):
     email=forms.EmailField(widget=forms.EmailInput(attrs={'class':'form-control'}))
+
+from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.views import PasswordChangeView
+
+class MyPasswordChangeView(PasswordChangeView):
+    def form_valid(self, form):
+        user = form.save()
+        update_session_auth_hash(self.request, user)  # kullanıcıyı güncelle
+        # Burada e-posta gönderimi yapılabilir
+        send_mail(
+            'Şifre Değişikliği',
+            'Şifreniz başarıyla değiştirildi.',
+            'your_email@gmail.com',
+            [self.request.user.email],
+        )
+        return super().form_valid(form)
