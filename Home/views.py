@@ -78,8 +78,9 @@ class UpdateAddressView(View):
 def add_to_card(request):
     user=request.user
     prodact_id=request.GET.get('prod_id')
+    quantity=request.GET.get('quantity')
     prodact=Prodact.objects.get(pk=prodact_id)
-    Cart(user=user,Prodact=prodact).save()
+    Cart(user=user,Prodact=prodact,quantity=quantity).save()
     return redirect('/cart')
 
 def show_card(request):
@@ -92,3 +93,11 @@ def show_card(request):
 
     totalAmount = amount
     return render(request, 'Home/addtocart.html', locals())
+
+def cart_delete(request, id):
+    user = request.user
+    cart_delete = get_object_or_404(Cart, pk=id, user_id=user)
+    if request.method == 'POST':
+        cart_delete.delete()
+        return redirect('showcart')  # Sepet sayfasına yönlendirme yapın
+    return redirect('showcart')  # GET isteği için de aynı sayfaya yönlendirme yapın

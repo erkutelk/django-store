@@ -27,6 +27,7 @@ urlpatterns = [
     path('logout/', auth_view.LogoutView.as_view(next_page='login'), name='logout'),
 
     path('add-to-cart/',views.add_to_card,name='add-to-card'),
-    path('cart/',views.show_card,name='showcart')
+    path('cart/',views.show_card,name='showcart'),
+    path('cart/delete/<int:id>',views.cart_delete,name='cart_delete'),
     # path('sepet/',view=add_to_cart,name='sepet-goster'),
 ]

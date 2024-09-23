@@ -83,6 +83,8 @@
                             <div class="left-content">
                                 <h6>No. of Orders</h6>
                             </div>
+                            <form action="/add-to-cart">
+
                             <div class="right-content">
                                 <div class="quantity buttons_added">
                                     <input type="button" value="-" class="minus">
@@ -92,7 +94,6 @@
                             </div>
                         </div>
                         <div class="total">
-                            <form action="/add-to-cart">
                                 <input type="hidden" name='prod_id' value='{{ isim.id }}'/>
                                 <h4>Total: ${{ isim.price }}</h4>
                                 <div class="main-border-button">
