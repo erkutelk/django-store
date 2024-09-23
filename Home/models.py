@@ -20,8 +20,7 @@ class Prodact(models.Model):
     date = models.DateField(auto_now=True)
     slug = models.SlugField(unique=True, blank=True, null=False, db_index=True)
     prodact_categories = models.ForeignKey(Prodact_categories, on_delete=models.CASCADE)
-    def __str__(self) -> str:
-        return super().__str__()
+
 STATE_CHOICES=(('İstanbul','İstanbul'),
                ('İzmir','izmir'),
                ('Çorum','Çorum'))
@@ -35,3 +34,12 @@ class Customer(models.Model):
     mobile=models.IntegerField()
     zipcode=models.IntegerField()
     state=models.CharField(choices=STATE_CHOICES,max_length=100)
+
+class Cart(models.Model):
+    user=models.ForeignKey(User,on_delete=models.CASCADE)
+    Prodact=models.ForeignKey(Prodact,on_delete=models.CASCADE)
+    quantity=models.PositiveIntegerField(default=1)
+    date=models.DateField(auto_now=True)
+    @property
+    def total(self):
+        return self.quantity * self.Prodact.price

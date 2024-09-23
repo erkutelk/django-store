@@ -1,5 +1,5 @@
-from django.shortcuts import render, get_object_or_404 # type: ignore
-from .models import Prodact, Customer
+from django.shortcuts import render, get_object_or_404,redirect # type: ignore
+from .models import Prodact, Customer,Cart
 from .forms import CustomerRegistrationForm, loginform, CustomerProfileForm
 from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
@@ -7,18 +7,14 @@ from django.contrib.auth.decorators import login_required # type: ignore
 from django.utils.decorators import method_decorator # type: ignore
 
 def home(request):
-    prodact_item_object_erkek = Prodact.objects.filter(prodact_categories=1)
-    prodact_item_object_kadın = Prodact.objects.filter(prodact_categories=2)
-    prodact_item_object_cocuk = Prodact.objects.filter(prodact_categories=3)
+    prodact_item_object_erkek = Prodact.objects.all()
     return render(request, 'Home/home.html', {
         'erkek': prodact_item_object_erkek,
-        'kadın': prodact_item_object_kadın,
-        'cocuk': prodact_item_object_cocuk,
     })
 
 def popiler_detay(request, slug):
     isim = get_object_or_404(Prodact, slug=slug)
-    return render(request, 'Home/single-product.html', {'value': isim})
+    return render(request, 'Home/single-product.html',{'isim': isim})
 
 class CustomerRegisterView(View):
     #Kullanıcının siteye girdiği zaman formu görmesini sağlayan fonksiyon.
@@ -77,3 +73,22 @@ class UpdateAddressView(View):
         else:
             messages.error(request, 'Bir hata meydana geldi. Lütfen tekrar deneyin.')
         return render(request, 'Home/adres_update.html', {'form': form})
+
+
+def add_to_card(request):
+    user=request.user
+    prodact_id=request.GET.get('prod_id')
+    prodact=Prodact.objects.get(pk=prodact_id)
+    Cart(user=user,Prodact=prodact).save()
+    return redirect('/cart')
+
+def show_card(request):
+    user = request.user
+    cart = Cart.objects.filter(user=user)
+    amount = 0
+    for p in cart:
+        value = p.quantity * p.Prodact.price
+        amount += value
+
+    totalAmount = amount
+    return render(request, 'Home/addtocart.html', locals())

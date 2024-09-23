@@ -6,7 +6,7 @@ from django.contrib.auth import views as auth_view
 urlpatterns = [
     path('home/', views.home, name='home'),
     path('', views.home),
-    path('home/popiler/<str:slug>/', views.popiler_detay, name='erkek_popiler'),
+    path('home/<str:slug>', views.popiler_detay, name='erkek_popiler'),
     path('register/', views.CustomerRegisterView.as_view(), name='register'),
     path('accounts/login/', auth_view.LoginView.as_view(template_name='Home/login.html', authentication_form=loginform), name='login'),
     path('profile/', views.ProfileView.as_view(), name='Profile'),
@@ -25,4 +25,8 @@ urlpatterns = [
 
 
     path('logout/', auth_view.LogoutView.as_view(next_page='login'), name='logout'),
+
+    path('add-to-cart/',views.add_to_card,name='add-to-card'),
+    path('cart/',views.show_card,name='showcart')
+    # path('sepet/',view=add_to_cart,name='sepet-goster'),
 ]
