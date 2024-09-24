@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-lg-6">
                 <div class="section-heading">
-                    <h2>En Popiler Erkek Kıyadetleri</h2>
+                    <h2>En Popiler Erkek Kıyafetleri</h2>
                     <span>Details to details is what makes Hexashop different from the other themes.</span>
                 </div>
             </div>
@@ -18,18 +18,27 @@
                         {% for a in erkek %}
                         <div class="item">
                             <div class="thumb">
-                                <div class="hover-content">
-                                    <ul>
-                                        <li><a href="single-product.html"><i class="fa fa-eye"></i></a></li>
-                                        <li><a href="single-product.html"><i class="fa fa-star"></i></a></li>
-                                        <li><a href="single-product.html"><i class="fa fa-shopping-cart"></i></a></li>
-                                    </ul>
-                                </div>
-                                <a href="{% url 'erkek_popiler' a.slug %}"><img src="{% static 'Home/assets/images/men-01.jpg' %}" alt=""></a>
+                                <form action="{% url 'add-to-card-home' %}" method="GET">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="prod_id" value="{{ a.id }}" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <div class="hover-content">
+                                        <ul>
+                                            <li><a href="{% url 'erkek_popiler' a.slug %}"><i class="fa fa-eye"></i></a>
+                                            </li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li>
+                                                <button type="submit" class="icon-button"><i class="fa fa-shopping-cart"></i></button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </form>
+                                <a href="{% url 'erkek_popiler' a.slug %}"><img
+                                        src="{% static 'Home/assets/images/men-01.jpg' %}" alt=""></a>
                             </div>
                             <div class="down-content">
-                                <h4>{{a.prodact_name}}</h4>
-                                <span>{{a.price}}TL</span>
+                                <h4>{{ a.prodact_name }}</h4>
+                                <span>{{ a.price }} TL</span>
                                 <ul class="stars">
                                     <li><i class="fa fa-star"></i></li>
                                     <li><i class="fa fa-star"></i></li>
@@ -40,7 +49,6 @@
                             </div>
                         </div>
                         {% endfor %}
-
                     </div>
                 </div>
             </div>

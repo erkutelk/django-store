@@ -83,6 +83,14 @@ def add_to_card(request):
     Cart(user=user,Prodact=prodact,quantity=quantity).save()
     return redirect('/cart')
 
+def home_add_cart(request):
+    user=request.user
+    prodact_id=request.GET.get('prod_id')
+    quantity=request.GET.get('quantity')
+    prodact=Prodact.objects.get(pk=prodact_id)
+    Cart(user=user,Prodact=prodact,quantity=1).save()
+    return redirect('/cart')
+
 def show_card(request):
     user = request.user
     cart = Cart.objects.filter(user=user)
