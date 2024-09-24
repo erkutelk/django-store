@@ -2,6 +2,8 @@ from django.urls import path
 from . import views
 from .forms import loginform, PasswordResetForm, PasswordChangeForm, MyPasswordResetForm
 from django.contrib.auth import views as auth_view
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('home/', views.home, name='home'),

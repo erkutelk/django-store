@@ -76,12 +76,15 @@ class UpdateAddressView(View):
 
 
 def add_to_card(request):
-    user=request.user
-    prodact_id=request.GET.get('prod_id')
-    quantity=request.GET.get('quantity')
-    prodact=Prodact.objects.get(pk=prodact_id)
-    Cart(user=user,Prodact=prodact,quantity=quantity).save()
-    return redirect('/cart')
+    try:
+        user=request.user
+        prodact_id=request.GET.get('prod_id')
+        quantity=request.GET.get('quantity')
+        prodact=Prodact.objects.get(pk=prodact_id)
+        Cart(user=user,Prodact=prodact,quantity=quantity).save()
+        return redirect('/cart')
+    except:
+        return render(request,'Home/giriş_yapiniz.html')
 
 def home_add_cart(request):
     user=request.user

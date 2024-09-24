@@ -17,7 +17,8 @@
                             <div class="card mb-3 border rounded">
                                 <div class="row g-0">
                                     <div class="col-md-4">
-                                        <img src="{% static 'Home/assets/images/men-01.jpg' %}" class="img-fluid rounded-start" alt="{{ crt.Prodact.prodact_name }}" />
+                                        
+                                        <img src="{{ crt.Prodact.images.all.0.image.url }}" class="img-fluid rounded-start" alt="{{ crt.Prodact.prodact_name }}" />
                                     </div>
                                     <div class="col-md-8">
                                         <div class="card-body">

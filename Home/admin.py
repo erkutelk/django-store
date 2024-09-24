@@ -1,12 +1,26 @@
 from django.contrib import admin
-from .models import Customer,Cart
+from .models import Customer, Cart, Prodact, ProductImage
+
+class ProductImageInline(admin.TabularInline):
+    model = ProductImage
+    extra = 0  # Resim yüklerken kaç adet resim yükle inputu olacağını belirler
 @admin.register(Customer)
 class CustomerModelAdmin(admin.ModelAdmin):
-    list_display=['id','user','locality','city','state','zipcode']
+    list_display = ['id', 'user', 'locality', 'city', 'state', 'zipcode']
 
 
+@admin.register(Prodact)
+class urunler(admin.ModelAdmin):
+    list_display = ['prodact_name', 'price', 'description', 'technical_specifications', 'isActive', 'prodact_categories']  
+    inlines = [ProductImageInline]
+    #Ürün resimlerini admin sayfasında göstermek için burayı kullanırız.
 
 
-# @admin.register(Cart)
-# class CustomerModelAdmin(admin.ModelAdmin):
-#     list_display=['user','Prodact','quantity']
+@admin.register(Cart)
+class CartModelAdmin(admin.ModelAdmin):
+    list_display = ['user', 'Prodact', 'quantity'] 
+
+
+@admin.register(ProductImage)
+class ProductImageAdmin(admin.ModelAdmin):
+    list_display = ['product', 'image']

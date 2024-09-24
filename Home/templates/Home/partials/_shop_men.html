@@ -24,20 +24,32 @@
                                     <input type="hidden" name="quantity" value="1" />
                                     <div class="hover-content">
                                         <ul>
-                                            <li><a href="{% url 'erkek_popiler' a.slug %}"><i class="fa fa-eye"></i></a>
+                                            <li>
+                                                <button type="submit" class="icon-button">
+                                                    <i class="fa fa-eye"></i>
+                                                </button>
                                             </li>
-                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li>
+                                                <button type="button" class="icon-button"><i class="fa fa-star"></i></button>
+                                            </li>
                                             <li>
                                                 <button type="submit" class="icon-button"><i class="fa fa-shopping-cart"></i></button>
                                             </li>
                                         </ul>
                                     </div>
                                 </form>
-                                <a href="{% url 'erkek_popiler' a.slug %}"><img
-                                        src="{% static 'Home/assets/images/men-01.jpg' %}" alt=""></a>
+                                <a href="{% url 'erkek_popiler' a.slug %}">
+                                    {% if a.images.all %}
+                                    <img src="{{ a.images.all.0.image.url }}" alt="Ürün Resmi">
+                                    <!-- Gelen resmin kaçıncı resim olduğunu buradan ayarlayabiliriz -->
+                               
+                                {% endif %}
+                                </a>
+                               
+
                             </div>
                             <div class="down-content">
-                                <h4>{{ a.prodact_name }}</h4>
+                                <h4> <a href="{% url 'erkek_popiler' a.slug %}" style="color: black;">{{ a.prodact_name }}</a></h4>
                                 <span>{{ a.price }} TL</span>
                                 <ul class="stars">
                                     <li><i class="fa fa-star"></i></li>
@@ -55,3 +67,47 @@
         </div>
     </div>
 </section>
+
+<style>
+    .hover-content ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex; 
+        justify-content: center; 
+        align-items: center;
+    }
+
+    .hover-content ul li {
+        margin-right: 10px;
+    }
+
+    .hover-content ul li:last-child {
+        margin-right: 0; 
+    }
+
+    .icon-button {
+        background-color: rgba(255, 255, 255, 0.8); 
+        border: none;
+        border-radius: 5px;
+        padding: 10px 15px; 
+        font-size: 16px; 
+        color: #333; 
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        height: 40px; 
+    }
+
+    .icon-button i {
+        font-size: 20px;
+    }
+
+    .icon-button:hover {
+        background-color: #ff6347; 
+        color: white; 
+        transform: scale(1.1);
+    }
+</style>
