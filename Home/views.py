@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404,redirect # type: ignore
-from .models import Prodact, Customer,Cart
+from .models import Prodact, Customer,Cart,aciklama,logo,social_Media_images
 from .forms import CustomerRegistrationForm, loginform, CustomerProfileForm
 from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
@@ -8,8 +8,14 @@ from django.utils.decorators import method_decorator # type: ignore
 
 def home(request):
     prodact_item_object_erkek = Prodact.objects.all()
+    logo_object = logo.objects.first()  # İlk logo nesnesini al
+    aciklama_objects=aciklama.objects.all()
+    social_Media_images_object=social_Media_images.objects.all()
     return render(request, 'Home/home.html', {
         'erkek': prodact_item_object_erkek,
+        'aciklama':aciklama_objects,
+        'logo':logo_object,
+        'social_media':social_Media_images_object
     })
 
 def popiler_detay(request, slug):

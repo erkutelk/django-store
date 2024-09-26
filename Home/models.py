@@ -64,3 +64,18 @@ class Cart(models.Model):
 
 class UploadModel(models.Model):
     image=models.ImageField(upload_to='images')
+
+class aciklama(models.Model):
+    title=models.TextField()
+    description=models.TextField()
+    image1_title=models.TextField()
+    image2_title=models.TextField()
+
+class logo(models.Model):
+    image=models.ImageField(upload_to='images')
+
+class social_Media_images(models.Model):
+    title=models.CharField(max_length=15)
+    images=models.ImageField(upload_to='images')
+    link=models.TextField(max_length=50)
+

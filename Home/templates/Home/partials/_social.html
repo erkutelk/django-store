@@ -12,40 +12,22 @@
     </div>
     <div class="container">
         <div class="row images">
+            
+            {% for a in social_media %}
             <div class="col-2">
                 <div class="thumb">
+                    
                     <div class="icon">
                         <a href="http://instagram.com">
-                            <h6>Fashion</h6>
+                            <h6>{{a.link}}</h6>
                             <i class="fa fa-instagram"></i>
                         </a>
                     </div>
-                    <img src="{% static 'Home/assets/images/instagram-01.jpg' %}" alt="">
+                    <img src="{{ a.images.url }}" alt="">
                 </div>
             </div>
-            <div class="col-2">
-                <div class="thumb">
-                    <div class="icon">
-                        <a href="http://instagram.com">
-                            <h6>New</h6>
-                            <i class="fa fa-instagram"></i>
-                        </a>
-                    </div>
-                    <img src="{% static 'Home/assets/images/instagram-02.jpg' %}" alt="">
-                </div>
-            </div>
-            <div class="col-2">
-                <div class="thumb">
-                    <div class="icon">
-                        <a href="http://instagram.com">
-                            <h6>Brand</h6>
-                            <i class="fa fa-instagram"></i>
-                        </a>
-                    </div>
-                    <img src="{% static 'Home/assets/images/instagram-03.jpg' %}" alt="">
-                </div>
-            </div>
-            <div class="col-2">
+            {% endfor %}
+            {% comment %} <div class="col-2">
                 <div class="thumb">
                     <div class="icon">
                         <a href="http://instagram.com">
@@ -77,7 +59,7 @@
                     </div>
                     <img src="{% static 'Home/assets/images/instagram-06.jpg' %}" alt="">
                 </div>
-            </div>
+            </div> {% endcomment %}
         </div>
     </div>
 </section>

@@ -3,15 +3,15 @@
         <div class="row">
             <div class="col-lg-6">
                 <div class="left-content">
-                    <h2>Explore Our Products</h2>
-                    <span>You are allowed to use this HexaShop HTML CSS template. You can feel free to modify or edit this layout. You can convert this template as any kind of ecommerce CMS theme as you wish.</span>
+                    {% for a in aciklama %}
+                    <h2>{{a.title}}</h2>
+                    <span>{{a.description|slice:":50"}}</span>
                     <div class="quote">
-                        <i class="fa fa-quote-left"></i><p>You are not allowed to redistribute this template ZIP file on any other website.</p>
+                        <i class="fa fa-quote-left"></i><p>{{a.description|slice:"50:"}}</p>
                     </div>
-                    <p>There are 5 pages included in this HexaShop Template and we are providing it to you for absolutely free of charge at our TemplateMo website. There are web development costs for us.</p>
-                    <p>If this template is beneficial for your website or business, please kindly <a rel="nofollow" href="https://paypal.me/templatemo" target="_blank">support us</a> a little via PayPal. Please also tell your friends about our great website. Thank you.</p>
                     <div class="main-border-button">
                         <a href="products.html">Discover More</a>
+                      
                     </div>
                 </div>
             </div>
@@ -20,8 +20,8 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="leather">
-                                <h4>Leather Bags</h4>
-                                <span>Latest Collection</span>
+                                <h4>{{a.image1_title}}</h4>
+                                <span>{{a.image1_title|slice:":10"}}</span>
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -36,10 +36,12 @@
                         </div>
                         <div class="col-lg-6">
                             <div class="types">
-                                <h4>Different Types</h4>
-                                <span>Over 304 Products</span>
+                                <h4>{{a.image2_title}}</h4>
+                                <span>{{a.image2_title|slice:":10"}}</span>
                             </div>
                         </div>
+                        {% endfor %}
+
                     </div>
                 </div>
             </div>

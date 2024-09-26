@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Customer, Cart, Prodact, ProductImage
+from .models import Customer, Cart, Prodact, ProductImage,logo
 
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
@@ -24,3 +24,7 @@ class CartModelAdmin(admin.ModelAdmin):
 @admin.register(ProductImage)
 class ProductImageAdmin(admin.ModelAdmin):
     list_display = ['product', 'image']
+
+@admin.register(logo)
+class logo_admin(admin.ModelAdmin):
+    list_display = ['image']
