@@ -95,15 +95,18 @@ def home_add_cart(request):
     return redirect('/cart')
 
 def show_card(request):
-    user = request.user
-    cart = Cart.objects.filter(user=user)
-    amount = 0
-    for p in cart:
-        value = p.quantity * p.Prodact.price
-        amount += value
+    try:
+        user = request.user
+        cart = Cart.objects.filter(user=user)
+        amount = 0
+        for p in cart:
+            value = p.quantity * p.Prodact.price
+            amount += value
 
-    totalAmount = amount
-    return render(request, 'Home/addtocart.html', locals())
+        totalAmount = amount
+        return render(request, 'Home/addtocart.html', locals())
+    except:
+        return render(request,'Home/giriş_yapiniz.html')
 
 def cart_delete(request, id):
     user = request.user
