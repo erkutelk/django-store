@@ -1,3 +1,4 @@
+{% load static %}
 <header class="header-area header-sticky">
     <div class="container">
         <div class="row">
@@ -5,7 +6,8 @@
                 <nav class="main-nav">
                     <!-- ***** Logo Start ***** -->
                     <a href="{% url "home" %}" class="logo">
-                            <img src="{{ logo.image.url }}">
+                            {% comment %} <img src="{{ logo.image.url }}"> {% endcomment %}
+                            <img src="{% static "Home/assets/images/ERk_2.png" %}">
                     </a>
                     <!-- ***** Logo End ***** -->
                     <!-- ***** Menu Start ***** -->
