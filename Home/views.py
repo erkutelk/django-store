@@ -8,7 +8,6 @@ from django.utils.decorators import method_decorator # type: ignore
 
 def home(request):
     prodact_item_object_erkek = Prodact.objects.all()
-    logo_object = logo.objects.first()  # İlk logo nesnesini al
     aciklama_objects=aciklama.objects.all()
     konum_objects=Konum.objects.all()
     social_Media_images_object=social_Media_images.objects.all()
@@ -16,7 +15,6 @@ def home(request):
     return render(request, 'Home/home.html', {
         'erkek': prodact_item_object_erkek,
         'aciklama':aciklama_objects,
-        'logo':logo_object,
         'social_media':social_Media_images_object,
         'konum':konum_objects,
         'katogiler_models_card':ürünler_kategori_card_object
