@@ -1,11 +1,13 @@
 {% load static %}
+
+{% for a in katogiler_models_card %}
 <section class="section" id="men">
     <div class="container">
         <div class="row">
             <div class="col-lg-6">
                 <div class="section-heading">
-                    <h2>En Popiler Erkek Kıyafetleri</h2>
-                    <span>Details to details is what makes Hexashop different from the other themes.</span>
+                    <h2>{{ a.Title }}</h2>
+                    <span>{{ a.aciklama }}</span>
                 </div>
             </div>
         </div>
@@ -15,12 +17,12 @@
             <div class="col-lg-12">
                 <div class="men-item-carousel">
                     <div class="owl-men-item owl-carousel">
-                        {% for a in erkek %}
+                        {% for urun in a.urunler.all %}
                         <div class="item">
                             <div class="thumb">
                                 <form action="{% url 'add-to-card-home' %}" method="GET">
                                     {% csrf_token %}
-                                    <input type="hidden" name="prod_id" value="{{ a.id }}" />
+                                    <input type="hidden" name="prod_id" value="{{ urun.id }}" />
                                     <input type="hidden" name="quantity" value="1" />
                                     <div class="hover-content">
                                         <ul>
@@ -38,25 +40,21 @@
                                         </ul>
                                     </div>
                                 </form>
-                                <a href="{% url 'erkek_popiler' a.slug %}">
-                                    {% if a.images.all %}
-                                    <img src="{{ a.images.all.0.image.url }}" alt="Ürün Resmi">
-                                    <!-- Gelen resmin kaçıncı resim olduğunu buradan ayarlayabiliriz -->
-                               
-                                {% endif %}
+                                <a href="{% url 'erkek_popiler' urun.slug %}">
+                                    {% if urun.images.all %}
+                                    <img src="{{ urun.images.all.0.image.url }}" alt="Ürün Resmi">
+                                    {% else %}
+                                    <img src="{% static 'path/to/default/image.jpg' %}" alt="Default Image">
+                                    {% endif %}
                                 </a>
-                               
-
                             </div>
                             <div class="down-content">
-                                <h4> <a href="{% url 'erkek_popiler' a.slug %}" style="color: black;">{{ a.prodact_name }}</a></h4>
-                                <span>{{ a.price }} TL</span>
+                                <h4><a href="{% url 'erkek_popiler' urun.slug %}" style="color: black;">{{ urun.prodact_name }}</a></h4>
+                                <span>{{ urun.price }} TL</span>
                                 <ul class="stars">
+                                    {% for i in "12345" %}
                                     <li><i class="fa fa-star"></i></li>
-                                    <li><i class="fa fa-star"></i></li>
-                                    <li><i class="fa fa-star"></i></li>
-                                    <li><i class="fa fa-star"></i></li>
-                                    <li><i class="fa fa-star"></i></li>
+                                    {% endfor %}
                                 </ul>
                             </div>
                         </div>
@@ -67,7 +65,7 @@
         </div>
     </div>
 </section>
-
+{% endfor %}    
 <style>
     .hover-content ul {
         list-style: none;
@@ -110,4 +108,5 @@
         color: white; 
         transform: scale(1.1);
     }
+
 </style>

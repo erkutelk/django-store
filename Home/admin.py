@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Customer, Cart, Prodact, ProductImage,logo
+from .models import Customer, Cart, Prodact, ProductImage,logo,Konum,home_prodact_kategorileri
 
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
@@ -28,3 +28,15 @@ class ProductImageAdmin(admin.ModelAdmin):
 @admin.register(logo)
 class logo_admin(admin.ModelAdmin):
     list_display = ['image']
+
+
+@admin.register(Konum)
+class konum(admin.ModelAdmin):
+    list_display = ['konum','mail','telefon']
+
+
+@admin.register(home_prodact_kategorileri)
+class ürünler_home_kategori(admin.ModelAdmin):
+    list_display = ['Title','aciklama','isActive']
+    filter_horizontal = ['urunler'] 
+

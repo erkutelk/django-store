@@ -1,15 +1,19 @@
+{% load static %}
 <footer>
     <div class="container">
         <div class="row">
             <div class="col-lg-3">
                 <div class="first-item">
+
                     <div class="logo">
-                        <img src="assets/images/white-logo.png" alt="hexashop ecommerce templatemo">
+                        <img src="{% static "Home/assets/images/ERk_2.png" %}">
                     </div>
                     <ul>
-                        <li><a href="#">16501 Collins Ave, Sunny Isles Beach, FL 33160, United States</a></li>
-                        <li><a href="#">hexashop@company.com</a></li>
-                        <li><a href="#">010-020-0340</a></li>
+                        {% for a in konum %}
+                        <li><a href="#">{{a.konum}}</a></li>
+                        <li><a href="#">{{a.mail}}</a></li>
+                        <li><a href="#">{{a.telefon}}</a></li>
+                        {% endfor %}
                     </ul>
                 </div>
             </div>
@@ -41,9 +45,10 @@
             </div>
             <div class="col-lg-12">
                 <div class="under-footer">
-                    <p>Copyright © 2022 HexaShop Co., Ltd. All Rights Reserved. 
-                    
-                    <br>Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a></p>
+                    <p>Copyright © 2022 HexaShop Co., Ltd. All Rights Reserved.
+
+                        <br>Design: <a href="https://templatemo.com" target="_parent"
+                            title="free css templates">TemplateMo</a></p>
                     <ul>
                         <li><a href="#"><i class="fa fa-facebook"></i></a></li>
                         <li><a href="#"><i class="fa fa-twitter"></i></a></li>

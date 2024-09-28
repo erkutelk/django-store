@@ -79,3 +79,17 @@ class social_Media_images(models.Model):
     images=models.ImageField(upload_to='images')
     link=models.TextField(max_length=50)
 
+class Konum(models.Model):
+    konum=models.TextField(max_length=50)
+    mail=models.TextField(max_length=15)
+    telefon=models.TextField(max_length=11)
+
+
+class home_prodact_kategorileri(models.Model):
+    Title=models.TextField(max_length=20)
+    aciklama=models.TextField(max_length=50)
+    urunler=models.ManyToManyField(Prodact)
+    isActive=models.BooleanField()
+
+    def __str__(self) -> str:
+        return self.Title
