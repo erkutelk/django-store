@@ -6,6 +6,9 @@ from django.contrib import messages # type: ignore
 from django.contrib.auth.decorators import login_required # type: ignore
 from django.utils.decorators import method_decorator # type: ignore
 
+def about(request):
+    return render(request,'Home/about.html')
+
 def home(request):
     prodact_item_object_erkek = Prodact.objects.all()
     aciklama_objects=aciklama.objects.all()
