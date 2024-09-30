@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404,redirect # type: ignore
-from .models import Prodact, Customer,Cart,aciklama,logo,social_Media_images,Konum,home_prodact_kategorileri
+from .models import Prodact, Customer,Cart,aciklama,logo,social_Media_images,Konum,home_prodact_kategorileri,intro_picture,sirketler,about_page
 from .forms import CustomerRegistrationForm, loginform, CustomerProfileForm
 from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
@@ -7,7 +7,12 @@ from django.contrib.auth.decorators import login_required # type: ignore
 from django.utils.decorators import method_decorator # type: ignore
 
 def about(request):
-    return render(request,'Home/about.html')
+    partials=intro_picture.objects.all()
+    partials2=about_page.objects.all()
+    partials3=sirketler.objects.all()
+    return render(request,'Home/about.html',{'intro_about':partials,
+                                             'partials':partials2,
+                                             'partials3':partials3})
 
 def home(request):
     prodact_item_object_erkek = Prodact.objects.all()

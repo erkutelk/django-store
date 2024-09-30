@@ -2,38 +2,38 @@
 {% load static %}
 
 {% block content %}
-    <div class="page-heading about-page-heading" id="top">
-        <div class="container">
+{% for b in intro_about %}
+<div class="page-heading about-page-heading" style="background-image:url('{{ b.images.url }}')" id="top">
+    <div class="container">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="inner-content">
-                        <h2>Hakkımızda</h2>
-                        <span>Tasarımında farklı bir dünya</span>
+                        <h2>{{b.title}}</h2>
+                        <span>{{b.description}}</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+{% endfor %}
     <!-- ***** Main Banner Area End ***** -->
-
+{% for a in partials %}
     <!-- ***** About Area Starts ***** -->
     <div class="about-us">
         <div class="container">
             <div class="row">
                 <div class="col-lg-6">
                     <div class="left-image">
-                        <img src="{% static 'Home/assets/images/about-left-image.jpg' %}" alt="">
+                        <img src="{{a.image.url}}" alt="">
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="right-content">
-                        <h4>Hakkımızda</h4>
-                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod kon tempor incididunt ut labore.</span>
-                        <div class="quote">
-                            <i class="fa fa-quote-left"></i><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiuski smod kon tempor incididunt ut labore.</p>
-                        </div>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod kon tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
-                        <ul>
+                        <h4>{{a.title}}</h4>
+                        
+                        <span>{{a.aciklama}}</span>
+                        
+                        
                             <li><a href="#"><i class="fa fa-facebook"></i></a></li>
                             <li><a href="#"><i class="fa fa-twitter"></i></a></li>
                             <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
@@ -44,18 +44,17 @@
             </div>
         </div>
     </div>
-    <!-- ***** About Area Ends ***** -->
-
-    <!-- ***** Our Team Area Starts ***** -->
+    {% endfor %}
     <section class="our-team">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="section-heading">
-                        <h2>Çalıştığımız Şirketler</h2>
-                        <span>Details to details is what makes Hexashop different from the other themes.</span>
+                        <h2>{{partials2.about_page}}</h2>
+                        <span>{{partials2.aciklama}}</span>
                     </div>
                 </div>
+                {% for a in partials3 %}
                 <div class="col-lg-4">
                     <div class="team-item">
                         <div class="thumb">
@@ -69,95 +68,22 @@
                                     </ul>
                                 </div>
                             </div>
-                            <img src="{% static 'Home/assets/images/team-member-03.jpg' %}">
+                            <img src={{a.images.url}}>
                         </div>
                         <div class="down-content">
-                            <h4>Ragnar Lodbrok</h4>
-                            <span>Product Caretaker</span>
+                            <h4>{{a.title}}</h4>
+                            <span>{{a.description}}</span>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="team-item">
-                        <div class="thumb">
-                            <div class="hover-effect">
-                                <div class="inner-content">
-                                    <ul>
-                                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-behance"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <img src="{% static 'Home/assets/images/team-member-03.jpg' %}">
-                        </div>
-                        <div class="down-content">
-                            <h4>Ragnar Lodbrok</h4>
-                            <span>Product Caretaker</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="team-item">
-                        <div class="thumb">
-                            <div class="hover-effect">
-                                <div class="inner-content">
-                                    <ul>
-                                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-behance"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <img src="{% static 'Home/assets/images/team-member-03.jpg' %}">
-                        </div>
-                        <div class="down-content">
-                            <h4>Ragnar Lodbrok</h4>
-                            <span>Product Caretaker</span>
-                        </div>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
     <!-- ***** Our Team Area Ends ***** -->
 
     <!-- ***** Services Area Starts ***** -->
-    <section class="our-services">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-heading">
-                        <h2>Our Services</h2>
-                        <span>Details to details is what makes Hexashop different from the other themes.</span>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="service-item">
-                        <h4>Synther Vaporware</h4>
-                        <p>Lorem ipsum dolor sit amet, consecteturti adipiscing elit, sed do eiusmod temp incididunt ut labore, et dolore quis ipsum suspend.</p>
-                        <img src="{% static 'Home/assets/images/service-01.jpg' %}" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="service-item">
-                        <h4>Locavore Squidward</h4>
-                        <p>Lorem ipsum dolor sit amet, consecteturti adipiscing elit, sed do eiusmod temp incididunt ut labore, et dolore quis ipsum suspend.</p>
-                        <img src="{% static 'Home/assets//images/service-02.jpg' %}" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="service-item">
-                        <h4>Health Gothfam</h4>
-                        <p>Lorem ipsum dolor sit amet, consecteturti adipiscing elit, sed do eiusmod temp incididunt ut labore, et dolore quis ipsum suspend.</p>
-                        <img src="{% static 'Home/assets/images/service-03.jpg' %}" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <script>
 

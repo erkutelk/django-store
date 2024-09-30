@@ -93,3 +93,19 @@ class home_prodact_kategorileri(models.Model):
 
     def __str__(self) -> str:
         return self.Title
+    
+
+class intro_picture(models.Model):
+    images=models.ImageField(upload_to='images')
+    title=models.CharField(max_length=20)
+    description=models.CharField(max_length=20)
+
+class about_page(models.Model):
+    title=models.TextField(max_length=20)
+    aciklama=models.TextField()
+    image=models.ImageField(upload_to='images')
+
+class sirketler(models.Model):
+    images=models.ImageField(upload_to='images')
+    title=models.TextField(max_length=20)
+    description=models.TextField(max_length=12)
