@@ -32,6 +32,6 @@ urlpatterns = [
     path('home/add-to-cart/',views.home_add_cart,name='add-to-card-home'),
     path('cart/',views.show_card,name='showcart'),
     path('cart/delete/<int:id>',views.cart_delete,name='cart_delete'),
-    path('about',views.about),
+    path('about',views.about,name='about'),
     # path('sepet/',view=add_to_cart,name='sepet-goster'),
 ]

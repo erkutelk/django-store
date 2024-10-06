@@ -1,6 +1,5 @@
 from django.contrib import admin
-from .models import Customer, Cart, Prodact, ProductImage,logo,Konum,home_prodact_kategorileri
-
+from .models import Customer, Cart, Prodact, ProductImage,logo,Konum,home_prodact_kategorileri,about_page,sirketler,intro_picture
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
     extra = 0  # Resim yüklerken kaç adet resim yükle inputu olacağını belirler
@@ -39,4 +38,18 @@ class konum(admin.ModelAdmin):
 class ürünler_home_kategori(admin.ModelAdmin):
     list_display = ['Title','aciklama','isActive']
     filter_horizontal = ['urunler'] 
+
+
+@admin.register(about_page)
+class about_page_edit(admin.ModelAdmin):
+    list_display = ['title','aciklama','image']
+
+@admin.register(sirketler)
+class about_page2(admin.ModelAdmin):
+    list_display = ['title','images','description']
+
+
+@admin.register(intro_picture)
+class about_page3(admin.ModelAdmin):
+    list_display = ['title','images','description']
 
