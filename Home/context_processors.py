@@ -1,6 +1,6 @@
 # myapp/context_processors.py
 
-from .models import Konum,logo  
+from .models import Konum,logo,Prodact_categories,home_prodact_kategorileri
 
 def konum_processor(request):
     konum_objects = Konum.objects.all()  
@@ -12,4 +12,10 @@ def logo_processor(request):
     logo_object = logo.objects.first()  
     return {
         'logo': logo_object
+    }
+
+def menu_processor(request):
+    menu_object=home_prodact_kategorileri.objects.all()
+    return{
+        'kategori':menu_object
     }

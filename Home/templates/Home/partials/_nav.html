@@ -1,49 +1,71 @@
-{% load static %}
+<!-- Header Menu -->
 <header class="header-area header-sticky">
     <div class="container">
         <div class="row">
             <div class="col-12">
                 <nav class="main-nav">
-                    <!-- ***** Logo Start ***** -->
-                    <a href="{% url "home" %}" class="logo">
-                            {% comment %} <img src="{{ logo.image.url }}"> {% endcomment %}
-                            <img src="{{logo.image.url}}">
+                    <a href="{% url 'home' %}" class="logo">
+                        <img src="{{ logo.image.url }}" alt="Logo">
                     </a>
-                    <!-- ***** Logo End ***** -->
-                    <!-- ***** Menu Start ***** -->
+
+                    <!-- Dynamic Menu Items -->
                     <ul class="nav">
-                        <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
-                        <li class="scroll-to-section"><a href="#men">Men's</a></li>
-                        <li class="scroll-to-section"><a href="#women">Women's</a></li>
-                        <li class="scroll-to-section"><a href="#kids">Kid's</a></li>
+                        {% for sss in kategori %}
+                        <li class="scroll-to-section">
+                            <a href="#{{ sss.Title|slugify }}">{{ sss.Title }}</a>
+                        </li>
+                        {% endfor %}
+                        
+                        <!-- Other Menu Items -->
                         <li class="submenu">
                             <a href="javascript:;">Pages</a>
                             <ul>
                                 <li><a href="about.html">About Us</a></li>
-                                <li><a href="{% url "login" %}">Giriş Yap</a></li>
-                                <li><a href="{% url "register" %}">Kayıt Oluştur</a></li>
+                                <li><a href="{% url 'login' %}">Giriş Yap</a></li>
+                                <li><a href="{% url 'register' %}">Kayıt Oluştur</a></li>
                                 <li><a href="contact.html">Contact Us</a></li>
-                            </ul>
-                        </li>
-                        <li class="submenu">
-                            <a href="javascript:;">Features</a>
-                            <ul>
-                                <li><a href="#">Features Page 1</a></li>
-                                <li><a href="#">Features Page 2</a></li>
-                                <li><a href="#">Features Page 3</a></li>
-                                <li><a rel="nofollow" href="https://templatemo.com/page/4" target="_blank">Template Page 4</a></li>
                             </ul>
                         </li>
                         <li class="scroll-to-section"><a href="{% url 'showcart' %}">Sepet</a></li>
                         <li class="scroll-to-section"><a href="{% url 'Profile' %}">Hesabım</a></li>
+                    </ul>
 
-                    </ul>        
-                    <a class='menu-trigger'>
+                    <a class="menu-trigger">
                         <span>Menu</span>
                     </a>
-                    <!-- ***** Menu End ***** -->
                 </nav>
             </div>
         </div>
     </div>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </header>
+<script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll("nav ul li a");
+    
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute("id");
+                    }
+                });
+    
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href").includes(current)) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        });
+    </script>
+    
+</script>

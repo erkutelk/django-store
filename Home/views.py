@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404,redirect # type: ignore
-from .models import Prodact, Customer,Cart,aciklama,logo,social_Media_images,Konum,home_prodact_kategorileri,intro_picture,sirketler,about_page
+from .models import Prodact, Customer,Cart,aciklama,logo,social_Media_images,Konum,home_prodact_kategorileri,intro_picture,sirketler,about_page,Prodact_categories
 from .forms import CustomerRegistrationForm, loginform, CustomerProfileForm
 from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
@@ -15,6 +15,7 @@ def about(request):
                                              'partials3':partials3})
 
 def home(request):
+    urun_kategorileri=Prodact_categories.objects.all()
     prodact_item_object_erkek = Prodact.objects.all()
     aciklama_objects=aciklama.objects.all()
     konum_objects=Konum.objects.all()
@@ -25,7 +26,8 @@ def home(request):
         'aciklama':aciklama_objects,
         'social_media':social_Media_images_object,
         'konum':konum_objects,
-        'katogiler_models_card':ürünler_kategori_card_object
+        'katogiler_models_card':ürünler_kategori_card_object,
+        'ürünKategori':urun_kategorileri
     })
 
 def popiler_detay(request, slug):

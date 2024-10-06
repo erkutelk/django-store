@@ -66,6 +66,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'Home.context_processors.konum_processor',  # Oluşturduğunuz context processor'ü ekleyin
                 'Home.context_processors.logo_processor',  # Oluşturduğunuz context processor'ü ekleyin
+                'Home.context_processors.menu_processor',  # Oluşturduğunuz context processor'ü ekleyin
 
             ],
         },
@@ -84,6 +85,8 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+SESSION_COOKIE_AGE = 1800  # bu kod kaç dakika sonra  çıkış yapacağını söyler.
 
 
 # Password validation
