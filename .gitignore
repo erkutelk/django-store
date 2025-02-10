@@ -172,3 +172,5 @@ cython_debug/
 #.idea/
 
 # End of https://www.toptal.com/developers/gitignore/api/django
+E_Ticaret_Main/uploads/images
+E_Ticaret_Main/Home/static/Home/assets/images

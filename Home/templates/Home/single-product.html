@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ isim.prodact_name }}</title>
+    {% block title %}Erkshop| {{ isim.prodact_name }}{% endblock title %}
     <link rel="stylesheet" href="{% static 'Home/assets/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'Home/assets/css/font-awesome.min.css' %}">
     <style>

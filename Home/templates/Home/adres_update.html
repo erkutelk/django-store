@@ -2,7 +2,8 @@
 {% block content %}
 
 <div class="container">
-    
+    {% block title %}Erkshop| Adres Güncelle{% endblock title %}
+
     <form action="" method='POST' novalidate style='margin-top:200px;'>
         {% csrf_token %}
         {% for fm in form %}
