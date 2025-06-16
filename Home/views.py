@@ -5,6 +5,8 @@ from django.views import View # type: ignore
 from django.contrib import messages # type: ignore
 from django.contrib.auth.decorators import login_required # type: ignore
 from django.utils.decorators import method_decorator # type: ignore
+from django.contrib.auth import logout
+
 
 def about(request):
     partials=intro_picture.objects.all()
@@ -102,6 +104,7 @@ def add_to_card(request):
         Cart(user=user,Prodact=prodact,quantity=quantity).save()
         return redirect('/cart')
     except:
+        print('Lütfen giriş yapınız')
         return render(request,'Home/giriş_yapiniz.html')
 
 def home_add_cart(request):
@@ -133,3 +136,8 @@ def cart_delete(request, id):
         cart_delete.delete()
         return redirect('showcart')  # Sepet sayfasına yönlendirme yapın
     return redirect('showcart')  # GET isteği için de aynı sayfaya yönlendirme yapın
+
+def logout_view(request):#Çıkış için kullanılan yöntem
+    logout(request)
+    messages.success(request, "Başarıyla çıkış yaptınız.")
+    return redirect('home')#Çıkış yap dedikten sonra buraya yönledirecek

@@ -26,7 +26,7 @@ urlpatterns = [
     path('passwordchangedone/', auth_view.PasswordChangeDoneView.as_view(template_name='Home/passwordchangedone.html'), name='passwordchangedone'),
 
 
-    path('logout/', auth_view.LogoutView.as_view(next_page='login'), name='logout'),
+    path('logout/', views.logout_view, name='logout'),#Çıkış için kullandım
 
     path('add-to-cart/',views.add_to_card,name='add-to-card'),
     path('home/add-to-cart/',views.home_add_cart,name='add-to-card-home'),

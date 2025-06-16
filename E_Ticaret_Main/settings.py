@@ -139,8 +139,10 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'erkutelik@gmail.com'  
-EMAIL_HOST_PASSWORD = 'shsb uvpn ucsv iojw'  
+EMAIL_HOST_USER = 'erkutelik@gmail.com'  # Buraya kendi e-postanızı yazın
+EMAIL_HOST_PASSWORD = 'xhyh fdcv iull jfuo'  # Uygulama Şifresini buraya ekleyin
+
+
 
 
 from django.core.mail import send_mail
