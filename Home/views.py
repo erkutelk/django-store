@@ -95,24 +95,21 @@ class UpdateAddressView(View):
         return render(request, 'Home/adres_update.html', {'form': form})
 
 
-def add_to_card(request):
-    try:
-        user=request.user
-        prodact_id=request.GET.get('prod_id')
-        quantity=request.GET.get('quantity')
-        prodact=Prodact.objects.get(pk=prodact_id)
-        Cart(user=user,Prodact=prodact,quantity=quantity).save()
-        return redirect('/cart')
-    except:
-        print('Lütfen giriş yapınız')
-        return render(request,'Home/giriş_yapiniz.html')
 
+@login_required(login_url='/accounts/login/')  # veya kendi login url’in
+def add_to_card(request):
+    prodact_id = request.GET.get('prod_id')
+    quantity = request.GET.get('quantity')
+    prodact = Prodact.objects.get(pk=prodact_id)
+    Cart(user=request.user, Prodact=prodact, quantity=quantity).save()
+    return redirect('/cart')
+
+@login_required(login_url='/accounts/login/')
 def home_add_cart(request):
-    user=request.user
-    prodact_id=request.GET.get('prod_id')
-    quantity=request.GET.get('quantity')
-    prodact=Prodact.objects.get(pk=prodact_id)
-    Cart(user=user,Prodact=prodact,quantity=1).save()
+    prodact_id = request.GET.get('prod_id')
+    quantity = request.GET.get('quantity') or 1
+    prodact = Prodact.objects.get(pk=prodact_id)
+    Cart(user=request.user, Prodact=prodact, quantity=quantity).save()
     return redirect('/cart')
 
 def show_card(request):
