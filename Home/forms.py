@@ -1,6 +1,8 @@
 from django import forms  # type: ignore
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm,PasswordResetForm
 from django.contrib.auth.models import User  # type: ignore
+from django.conf import settings
+from django.core.mail import send_mail
 from .models import Customer
 
 class loginform(AuthenticationForm):
@@ -58,7 +60,7 @@ class MyPasswordChangeView(PasswordChangeView):
         send_mail(
             'Şifre Değişikliği',
             'Şifreniz başarıyla değiştirildi.',
-            'your_email@gmail.com',
+            settings.EMAIL_HOST_USER,
             [self.request.user.email],
         )
         return super().form_valid(form)

@@ -12,21 +12,59 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 import os
 from pathlib import Path
+from typing import Optional
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def load_env_file() -> None:
+    env_path = BASE_DIR / ".env"
+    if not env_path.exists():
+        return
+
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip("\"").strip("'")
+        os.environ.setdefault(key, value)
+
+
+def get_env(name: str, default: Optional[str] = None) -> str:
+    value = os.getenv(name)
+    return value if value is not None and value != "" else default or ""
+
+
+def get_bool_env(name: str, default: bool = False) -> bool:
+    value = get_env(name).lower()
+    if not value:
+        return default
+    return value in {"1", "true", "yes", "on"}
+
+
+load_env_file()
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ghx!j6c)t#1n7vhas$7ugyb7#*=p_&c9-xyxci$=p!u(s1q3+w'
+SECRET_KEY = get_env("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("DJANGO_SECRET_KEY .env dosyasinda tanimli degil.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = get_bool_env("DEBUG", True)
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in get_env("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -135,22 +173,12 @@ MEDIA_URL = '/media/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'erkutelik@gmail.com'  # Buraya kendi e-postanızı yazın
-EMAIL_HOST_PASSWORD = 'xhyh fdcv iull jfuo'  # Uygulama Şifresini buraya ekleyin
-
-
-
-
-from django.core.mail import send_mail
-
-send_mail(
-    'Subject here',
-    'Here is the message.',
-    'erkutelik@gmail.com',
-    ['recipient@example.com'],
-    fail_silently=False,
+EMAIL_BACKEND = get_env(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend",
 )
+EMAIL_HOST = get_env("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(get_env("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = get_bool_env("EMAIL_USE_TLS", True)
+EMAIL_HOST_USER = get_env("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = get_env("EMAIL_HOST_PASSWORD")
